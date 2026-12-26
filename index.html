@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>Tap the Mole</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="game">
+    <!-- HUD -->
+    <div id="hud">
+      <div class="hud-item">Score: <span id="score">0</span></div>
+      <div class="hud-item">Time: <span id="time">30</span>s</div>
+      <div class="hud-item">Best: <span id="best">0</span></div>
+    </div>
+
+    <!-- Grid -->
+    <div id="grid"></div>
+
+    <!-- Start Screen -->
+    <div id="overlay" class="overlay">
+      <h1>🔨 Tap the Mole</h1>
+      <p>Billu ko jitni tez pakar sako, utne zyada points!</p>
+      <button id="startBtn">Start Game</button>
+    </div>
+
+    <!-- Game Over Screen -->
+    <div id="gameOver" class="overlay hidden">
+      <h1>Game Over!</h1>
+      <p>Score: <span id="finalScore">0</span></p>
+      <p>Best: <span id="finalBest">0</span></p>
+      <button id="playAgainBtn">Play Again</button>
+      <button id="reviveBtn" class="ad-btn">📺 Watch Ad → +10s</button>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

@@ -1,0 +1,130 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: system-ui, -apple-system, sans-serif;
+  background: #1a1a2e;
+  color: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  overflow: hidden;
+  user-select: none;
+}
+
+#game {
+  position: relative;
+  width: 100%;
+  max-width: 500px;
+  height: 100vh;
+  max-height: 800px;
+  display: flex;
+  flex-direction: column;
+  padding: 12px;
+}
+
+#hud {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 15px;
+  background: #16213e;
+  border-radius: 12px;
+  margin-bottom: 12px;
+  font-weight: bold;
+  font-size: 16px;
+}
+
+#grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.hole {
+  background: #0f3460;
+  border-radius: 16px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 48px;
+  cursor: pointer;
+  transition: transform 0.1s, background 0.2s;
+  position: relative;
+  overflow: hidden;
+}
+
+.hole:active {
+  transform: scale(0.95);
+}
+
+.hole.mole {
+  background: #e94560;
+  animation: pop 0.2s ease;
+}
+
+.hole.hit {
+  background: #4ade80;
+}
+
+@keyframes pop {
+  0% { transform: scale(0.5); }
+  100% { transform: scale(1); }
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 52, 96, 0.95);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  border-radius: 12px;
+  padding: 24px;
+  text-align: center;
+  z-index: 10;
+}
+
+.overlay.hidden {
+  display: none;
+}
+
+.overlay h1 {
+  font-size: 32px;
+  margin-bottom: 8px;
+}
+
+.overlay p {
+  font-size: 16px;
+  opacity: 0.85;
+}
+
+button {
+  background: #e94560;
+  color: #fff;
+  border: none;
+  padding: 14px 36px;
+  font-size: 18px;
+  font-weight: bold;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: transform 0.1s, background 0.2s;
+}
+
+button:active {
+  transform: scale(0.95);
+}
+
+.ad-btn {
+  background: #f59e0b;
+  font-size: 16px;
+  padding: 12px 28px;
+}
